@@ -360,6 +360,10 @@ sup {
   line-height: 1.5;
 }
 
+.mission .lede {
+  margin-bottom: 0.85rem;
+}
+
 .hero-lower {
   display: flex;
   flex-direction: column;
