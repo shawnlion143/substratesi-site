@@ -221,11 +221,18 @@ sup {
 
 .logo-mark,
 .footer-mark {
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   border: 0;
   display: block;
   flex: none;
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(243, 196, 110, 0.38));
+}
+
+.footer-mark {
+  width: 48px;
+  height: 48px;
 }
 
 .logo-si {
@@ -327,8 +334,46 @@ sup {
   color: var(--gold);
 }
 
+.hero-stage {
+  display: grid;
+  gap: 1.15rem;
+  align-items: center;
+}
+
 .hero-copy {
   container-type: inline-size;
+  min-width: 0;
+}
+
+.hero-mark {
+  position: relative;
+  order: -1;
+  width: min(268px, 74vw);
+  margin: 0.15rem auto 0.2rem;
+  justify-self: center;
+}
+
+.hero-mark-glow {
+  position: absolute;
+  inset: 4% 2% 8%;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 220, 150, 0.46), rgba(214, 154, 64, 0.18) 36%, transparent 68%);
+  filter: blur(22px);
+  pointer-events: none;
+}
+
+.hero-mark picture,
+.hero-mark img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.hero-mark img {
+  filter:
+    drop-shadow(0 0 16px rgba(243, 196, 110, 0.34))
+    drop-shadow(0 18px 36px rgba(0, 0, 0, 0.42));
 }
 
 .hero-brand {
@@ -368,7 +413,7 @@ sup {
   display: flex;
   flex-direction: column;
   gap: 1rem;
-  margin-top: 0.35rem;
+  margin-top: 0.85rem;
 }
 
 .actions {
@@ -417,47 +462,6 @@ sup {
   color: var(--bg);
 }
 
-.orbit {
-  position: relative;
-  width: 132px;
-  height: 132px;
-  flex: none;
-}
-
-.orbit svg {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.orbit ellipse,
-.orbit circle {
-  fill: none;
-  stroke: rgba(246, 243, 236, 0.62);
-  stroke-width: 1;
-}
-
-.orbit .core {
-  fill: var(--ink);
-  stroke: none;
-}
-
-.moon-spin {
-  position: absolute;
-  inset: 21%;
-}
-
-.moon {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  border-radius: 50%;
-  background: var(--gold);
-  box-shadow: 0 0 10px rgba(243, 215, 161, 0.85);
-}
 
 .telem {
   display: grid;
@@ -980,10 +984,18 @@ sup {
     align-items: stretch;
   }
 
-  .logo-mark,
+  .logo-mark {
+    width: 38px;
+    height: 38px;
+  }
+
   .footer-mark {
-    width: 32px;
-    height: 32px;
+    width: 42px;
+    height: 42px;
+  }
+
+  .hero-mark {
+    width: min(236px, 70vw);
   }
 }
 
@@ -1016,33 +1028,48 @@ sup {
 }
 
 @media (min-width: 900px) {
-  .hero-lower {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
+  .hero-stage {
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, 0.92fr);
+    gap: 1.25rem 1.75rem;
   }
 
-  .hero-lower > div:first-child {
-    flex: 1;
-    min-width: 0;
-  }
-
-  .orbit {
-    width: 250px;
-    height: 250px;
+  .hero-mark {
+    order: 0;
+    width: min(440px, 100%);
+    margin: 0;
+    justify-self: end;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .moon-spin {
-    animation: spin 18s linear infinite;
+  .hero-mark img {
+    animation: hero-mark-float 8.4s ease-in-out infinite;
+  }
+
+  .hero-mark-glow {
+    animation: hero-mark-glow 6.6s ease-in-out infinite;
   }
 }
 
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
+@keyframes hero-mark-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+@keyframes hero-mark-glow {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.045);
   }
 }
 
@@ -1086,7 +1113,7 @@ sup {
   .progress,
   .starfield,
   .horizon,
-  .orbit,
+  .hero-mark-glow,
   .seq,
   .nav-toggle,
   .why-si-bg,
