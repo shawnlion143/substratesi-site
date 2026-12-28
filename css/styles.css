@@ -773,6 +773,26 @@ sup {
   color: var(--ink);
 }
 
+.soon.patent {
+  border-color: rgba(243, 215, 161, 0.78);
+  color: var(--gold);
+  background: rgba(243, 215, 161, 0.08);
+}
+
+.mission-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.4rem;
+}
+
+.m-patent {
+  display: inline-block;
+  margin: 0.45rem 0 0.28rem;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+}
+
 .mission-label {
   display: block;
   margin-bottom: 0.35rem;
