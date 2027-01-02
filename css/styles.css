@@ -1002,6 +1002,50 @@ sup {
   border-top: 1px solid var(--line);
 }
 
+.price-grid {
+  display: grid;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.price-card {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.price-card h3 {
+  margin-bottom: 0.35rem;
+}
+
+.price-amount {
+  margin: 0;
+  color: var(--gold);
+  font-family: var(--display);
+  font-size: clamp(2rem, 4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.price-unit {
+  margin: 0.35rem 0 0.7rem;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.price-card p:last-child {
+  max-width: 28rem;
+  margin-bottom: 0;
+}
+
+.price-notes {
+  margin-top: 1.4rem;
+}
+
+.price-notes p {
+  margin-bottom: 0.55rem;
+}
+
 .faq {
   display: grid;
   gap: 0;
@@ -1134,6 +1178,10 @@ sup {
   .feature-grid,
   .steps {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .price-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero-service {
