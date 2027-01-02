@@ -1,0 +1,45 @@
+/* Working product name. Change PRODUCT_NAME here to rename this service across the site. */
+(function () {
+  var PRODUCT_NAME = "Bill Sync";
+  window.SUBSTRATE_PRODUCT_NAME = PRODUCT_NAME;
+
+  function setMeta(selector, value) {
+    var el = document.querySelector(selector);
+    if (el) el.setAttribute("content", value);
+  }
+
+  function apply() {
+    var nodes = document.querySelectorAll("[data-product-name]");
+    for (var i = 0; i < nodes.length; i++) {
+      nodes[i].textContent = PRODUCT_NAME;
+    }
+
+    var mailtos = document.querySelectorAll("[data-product-mailto]");
+    for (var j = 0; j < mailtos.length; j++) {
+      var topic = mailtos[j].getAttribute("data-product-mailto") || "setup";
+      mailtos[j].setAttribute(
+        "href",
+        "mailto:shawn@substratesi.ai?subject=" + encodeURIComponent(PRODUCT_NAME + " " + topic)
+      );
+    }
+
+    if (!document.body || !document.body.hasAttribute("data-product-page")) return;
+
+    var title = PRODUCT_NAME + " — managed Open Dental sync · Substrate SI™";
+    var description =
+      PRODUCT_NAME +
+      " is a Substrate SI service that keeps a clinician laptop and an Open Dental office or cloud server in sync for practices that use the EASy Anesthesia plugin.";
+    document.title = title;
+    setMeta('meta[name="description"]', description);
+    setMeta('meta[property="og:title"]', title);
+    setMeta('meta[property="og:description"]', description);
+    setMeta('meta[name="twitter:title"]', title);
+    setMeta('meta[name="twitter:description"]', description);
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", apply);
+  } else {
+    apply();
+  }
+})();

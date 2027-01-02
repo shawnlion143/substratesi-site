@@ -942,6 +942,112 @@ sup {
   font-weight: 700;
 }
 
+.hero-service {
+  min-height: 0;
+  padding-bottom: 2.4rem;
+}
+
+.hero-service .hero-inner {
+  justify-content: flex-start;
+  gap: 0;
+}
+
+.hero-service .hero-brand {
+  text-transform: none;
+}
+
+.band-raise {
+  background: var(--bg-raise);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.steps {
+  display: grid;
+  gap: 0.4rem 1.5rem;
+  margin: 1.4rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  padding: 1rem 0 0.35rem;
+  border-top: 1px solid var(--line);
+}
+
+.step-num {
+  display: block;
+  margin-bottom: 0.35rem;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.steps p,
+.feature p,
+.faq p {
+  max-width: 36rem;
+  margin-bottom: 0;
+}
+
+.feature-grid {
+  display: grid;
+  gap: 0.4rem 1.5rem;
+  margin-top: 1.25rem;
+}
+
+.feature {
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+
+.faq {
+  display: grid;
+  gap: 0;
+  margin-top: 1.1rem;
+  max-width: 42rem;
+}
+
+.faq details {
+  border-top: 1px solid var(--line);
+}
+
+.faq details:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.faq summary {
+  cursor: pointer;
+  padding: 0.95rem 0;
+  font-weight: 700;
+  list-style: none;
+}
+
+.faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq summary::after {
+  content: "+";
+  float: right;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.faq details[open] summary::after {
+  content: "–";
+}
+
+.faq details p {
+  padding: 0 0 1rem;
+}
+
+#site-nav a[aria-current="page"],
+.footer-nav a[aria-current="page"] {
+  border-bottom: 1px solid currentColor;
+}
+
 .sheet {
   padding: 7rem 0 4rem;
 }
@@ -1024,8 +1130,14 @@ sup {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .principles {
+  .principles,
+  .feature-grid,
+  .steps {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .hero-service {
+    min-height: 0;
   }
 
   .founder-grid {
@@ -1044,6 +1156,10 @@ sup {
 @media (min-width: 800px) {
   .hero {
     min-height: calc(100svh - 6.4rem);
+  }
+
+  .hero.hero-service {
+    min-height: 0;
   }
 }
 
@@ -1137,7 +1253,8 @@ sup {
   .seq,
   .nav-toggle,
   .why-si-bg,
-  .why-si::after {
+  .why-si::after,
+  .faq summary::after {
     display: none !important;
   }
 
