@@ -956,6 +956,14 @@ sup {
   text-transform: none;
 }
 
+.tech-partner {
+  margin: 0.7rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
 .band-raise {
   background: var(--bg-raise);
   border-top: 1px solid var(--line);
