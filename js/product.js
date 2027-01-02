@@ -28,7 +28,7 @@
     var title = PRODUCT_NAME + " — managed Open Dental sync · Substrate SI™";
     var description =
       PRODUCT_NAME +
-      " is a Substrate SI service that keeps a remote or second computer — a laptop or desktop — in sync with an Open Dental office or cloud server for practices that use the EASy Anesthesia plugin.";
+      " is a Substrate SI service that keeps a remote or second computer — a laptop or desktop — in sync with an Open Dental office or cloud server for practices that use the EASy Anesthesia plugin. Setup is $1,500 per practice; monthly service is $129 for the office server plus one remote computer.";
     document.title = title;
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
