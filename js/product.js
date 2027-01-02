@@ -17,18 +17,22 @@
     var mailtos = document.querySelectorAll("[data-product-mailto]");
     for (var j = 0; j < mailtos.length; j++) {
       var topic = mailtos[j].getAttribute("data-product-mailto") || "setup";
+      var address =
+        document.body && document.body.hasAttribute("data-product-page")
+          ? "saslam@bigideasoft.com"
+          : "shawn@substratesi.ai";
       mailtos[j].setAttribute(
         "href",
-        "mailto:shawn@substratesi.ai?subject=" + encodeURIComponent(PRODUCT_NAME + " " + topic)
+        "mailto:" + address + "?subject=" + encodeURIComponent(PRODUCT_NAME + " " + topic)
       );
     }
 
     if (!document.body || !document.body.hasAttribute("data-product-page")) return;
 
-    var title = PRODUCT_NAME + " — managed Open Dental sync · Substrate SI™";
+    var title = PRODUCT_NAME + " — a service from Big Idea Software";
     var description =
       PRODUCT_NAME +
-      " is a Substrate SI service that keeps a remote or second computer — a laptop or desktop — in sync with an Open Dental office or cloud server for practices that use the EASy Anesthesia plugin. Setup is $1,500 per practice; monthly service is $129 for the office server plus one remote computer.";
+      ", a service from Big Idea Software, keeps a remote or second computer — a laptop or desktop — in sync with an Open Dental office or cloud server for practices that use the EASy Anesthesia plugin. Setup is $1,500 per practice; monthly service is $129 for the office server plus one remote computer. Technology by Substrate SI.";
     document.title = title;
     setMeta('meta[name="description"]', description);
     setMeta('meta[property="og:title"]', title);
