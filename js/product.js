@@ -1,6 +1,6 @@
 /* Working product name. Change PRODUCT_NAME here to rename this service across the site. */
 (function () {
-  var PRODUCT_NAME = "Bill Sync";
+  var PRODUCT_NAME = "Aeris Sync";
   window.SUBSTRATE_PRODUCT_NAME = PRODUCT_NAME;
 
   function setMeta(selector, value) {
